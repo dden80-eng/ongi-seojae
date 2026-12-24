@@ -1,0 +1,822 @@
+/* ================================
+   1. 색상·글꼴·간격 변수 (밝은 화면)
+================================ */
+:root {
+  --bg-main: #FAF6F0;
+  --bg-alt: #F2EAE0;
+  --bg-card: #FFFFFF;
+  --bg-header: rgba(250, 246, 240, 0.9);
+  --bg-header-scrolled: rgba(242, 234, 224, 0.98);
+
+  --text-main: #3B2F2F;
+  --text-sub: #6E5D55;
+  --text-muted: #8C7A70;
+
+  --primary: #8C5E3C;
+  --primary-hover: #70482C;
+  --accent-soft: #EDE0D4;
+  --border-color: #E3D5C8;
+
+  --error-color: #C0392B;
+  --success-color: #2E7D32;
+
+  --shadow-sm: 0 4px 12px rgba(59, 47, 47, 0.06);
+  --shadow-md: 0 8px 24px rgba(59, 47, 47, 0.12);
+
+  --font-main: 'Noto Sans KR', sans-serif;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --space-sm: 0.75rem;
+  --space-md: 1.5rem;
+  --space-lg: 3.5rem;
+  --transition: 0.25s ease;
+}
+
+/* ================================
+   2. 어두운 화면 변수 (짙은 커피 톤)
+================================ */
+[data-theme="dark"] {
+  --bg-main: #1F1A17;
+  --bg-alt: #28221E;
+  --bg-card: #322A25;
+  --bg-header: rgba(31, 26, 23, 0.9);
+  --bg-header-scrolled: rgba(40, 34, 30, 0.98);
+
+  --text-main: #F5EFE6;
+  --text-sub: #D1C4B8;
+  --text-muted: #A69588;
+
+  --primary: #C89F7B;
+  --primary-hover: #DEB896;
+  --accent-soft: #433730;
+  --border-color: #4A3E36;
+
+  --error-color: #FF7B72;
+  --success-color: #7EE787;
+
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ================================
+   3. 기본 초기화 (모바일 퍼스트)
+================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.65;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ================================
+   4. 상단 네비게이션 (Flexbox)
+================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.site-header.scrolled {
+  background-color: var(--bg-header-scrolled);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 68px;
+  position: relative;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.logo-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* 모바일 기본: 메뉴 숨김 */
+.nav-menu {
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: absolute;
+  top: 68px;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.nav-menu.active {
+  display: flex;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-sub);
+  border-radius: 8px;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--primary);
+  background-color: var(--accent-soft);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.icon-btn:hover {
+  background-color: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+/* ================================
+   5. 공통 버튼 & 섹션
+================================ */
+.section {
+  padding: var(--space-lg) 0;
+}
+
+.section-alt {
+  background-color: var(--bg-alt);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-sub);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.4rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .btn-primary {
+  color: #1F1A17;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-soft);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* 스크롤 등장 애니메이션 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================================
+   6. Hero 섹션
+================================ */
+.hero-section {
+  padding: 4rem 0 3.5rem;
+  background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg-main) 100%);
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  background-color: var(--accent-soft);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 999px;
+  margin-bottom: 1.2rem;
+}
+
+.hero-title {
+  font-size: 1.85rem;
+  line-height: 1.35;
+  margin-bottom: 1rem;
+}
+
+.hero-desc {
+  font-size: 0.98rem;
+  color: var(--text-sub);
+  max-width: 600px;
+  margin: 0 auto 1.8rem;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ================================
+   7. 필터 버튼 & 카드 그리드 (Grid)
+================================ */
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.8rem;
+}
+
+.filter-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+[data-theme="dark"] .filter-btn:hover,
+[data-theme="dark"] .filter-btn.active {
+  color: #1F1A17;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.25rem;
+}
+
+/* 뉴스 & 프로젝트 카드 공통 */
+.news-card,
+.project-card,
+.skill-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.news-card:hover,
+.project-card:hover,
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.category-tag {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background-color: var(--accent-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.card-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.news-card h3,
+.project-card h3,
+.skill-card h3 {
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.news-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-left: 1rem;
+  list-style: disc;
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+.interview-point {
+  margin-top: auto;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  background-color: var(--bg-alt);
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+/* ================================
+   8. About 섹션
+================================ */
+.about-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.about-image {
+  width: 100%;
+  max-width: 360px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-text h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.8rem;
+  color: var(--primary);
+}
+
+.about-text p {
+  color: var(--text-sub);
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+/* ================================
+   9. Skills & 한 줄 메모장
+================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.skill-card p {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+.memo-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.memo-box h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+.memo-guide {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.memo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.memo-form input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.memo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.memo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  background-color: var(--bg-alt);
+  font-size: 0.92rem;
+}
+
+.memo-delete-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.memo-delete-btn:hover {
+  color: var(--error-color);
+  background-color: var(--bg-card);
+}
+
+.memo-empty {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0.75rem 0;
+}
+
+/* ================================
+   10. Projects 상태 UI & 카드
+================================ */
+.projects-status {
+  text-align: center;
+}
+
+.status-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--text-sub);
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.project-desc {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+  flex: 1;
+}
+
+.project-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.project-link {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+/* ================================
+   11. Contact 폼
+================================ */
+.contact-form {
+  max-width: 580px;
+  margin: 0 auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.form-group input.input-error,
+.form-group textarea.input-error {
+  border-color: var(--error-color);
+}
+
+.error-message {
+  font-size: 0.84rem;
+  color: var(--error-color);
+  min-height: 1.1rem;
+}
+
+.success-message {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--success-color);
+  min-height: 1.2rem;
+}
+
+/* ================================
+   12. 바닥글 & 맨 위로 버튼
+================================ */
+.site-footer {
+  background-color: var(--bg-alt);
+  border-top: 1px solid var(--border-color);
+  padding: 2rem 0;
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.social-links a {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.social-links a:hover {
+  text-decoration: underline;
+}
+
+.scroll-top-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--transition), visibility var(--transition), transform var(--transition);
+  z-index: 900;
+}
+
+[data-theme="dark"] .scroll-top-btn {
+  color: #1F1A17;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ================================
+   13. 태블릿 화면 (768px 이상)
+================================ */
+@media (min-width: 768px) {
+  .hamburger-btn {
+    display: none;
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    background-color: transparent;
+    border-bottom: none;
+    padding: 0;
+    box-shadow: none;
+    gap: 0.25rem;
+  }
+
+  .hero-title {
+    font-size: 2.35rem;
+  }
+
+  .about-card {
+    flex-direction: row;
+    padding: 2rem;
+    gap: 2rem;
+  }
+
+  .about-image {
+    width: 42%;
+  }
+
+  .memo-form {
+    flex-direction: row;
+  }
+
+  .footer-content {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* ================================
+   14. 데스크톱 화면 (1024px 이상)
+================================ */
+@media (min-width: 1024px) {
+  .section {
+    padding: 4.5rem 0;
+  }
+
+  .hero-section {
+    padding: 5.5rem 0 4.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.7rem;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+  }
+}

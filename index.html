@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>온기서재 | 마음과 AI 트렌드 기록장</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- 상단 머리글 및 메뉴 -->
+  <header class="site-header" id="header">
+    <nav class="navbar container" aria-label="주 메뉴">
+      <a href="#hero" class="logo">
+        <span class="logo-title">온기서재</span>
+        <span class="logo-sub">마음 &amp; AI 기록장</span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#news" class="nav-link">AI·심리 뉴스</a></li>
+        <li><a href="#about" class="nav-link">서재 소개</a></li>
+        <li><a href="#skills" class="nav-link">관심·기술</a></li>
+        <li><a href="#projects" class="nav-link">작업물</a></li>
+        <li><a href="#contact" class="nav-link">연락하기</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="어두운 화면 전환">🌙</button>
+        <button type="button" class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero 섹션 -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-content">
+        <p class="hero-badge">상담심리 공부 기록 &amp; AI 트렌드 아카이브</p>
+        <h1 class="hero-title">청년·가족의 마음과<br>AI 흐름을 기록하는 온기서재</h1>
+        <p class="hero-desc">
+          사람의 마음에 귀 기울이고 기술의 변화를 함께 공부하는 공간입니다.<br>
+          심리학과 AI 최신 소식을 핵심 3줄로 정리하며 매일의 배움을 쌓아갑니다.
+        </p>
+        <div class="hero-buttons">
+          <a href="#news" class="btn btn-primary">최신 뉴스 보기</a>
+          <a href="#projects" class="btn btn-secondary">작업물 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AI & 심리학 뉴스 게시판 섹션 -->
+    <section class="section reveal" id="news">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">AI &amp; 심리학 최신 뉴스</h2>
+          <p class="section-subtitle">면접과 공부에 도움이 되는 주제를 핵심 3줄로 정리한 아카이브입니다.</p>
+        </div>
+
+        <div class="filter-group" id="news-filters" role="group" aria-label="뉴스 주제 필터">
+          <button type="button" class="filter-btn active" data-category="전체">전체</button>
+          <button type="button" class="filter-btn" data-category="청년·청소년">청년·청소년</button>
+          <button type="button" class="filter-btn" data-category="가족·대인관계">가족·대인관계</button>
+          <button type="button" class="filter-btn" data-category="정신건강">정신건강</button>
+          <button type="button" class="filter-btn" data-category="AI 트렌드">AI 트렌드</button>
+        </div>
+
+        <div class="card-grid" id="news-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. About 섹션 -->
+    <section class="section section-alt reveal" id="about">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">서재 소개</h2>
+          <p class="section-subtitle">따뜻한 시선으로 사람과 기술을 함께 탐구합니다.</p>
+        </div>
+
+        <article class="about-card">
+          <img
+            src="images/study-desk.png"
+            alt="따뜻한 햇살이 비치는 나무 책상 위에 노트북, 공책, 스탠드, 차 한 잔이 놓인 서재 일러스트"
+            class="about-image"
+          >
+          <div class="about-text">
+            <h3>따뜻한 마음의 결을 기록하는 예비 상담심리학자</h3>
+            <p>
+              상담심리학 대학원 진학을 준비하며 청년·청소년의 성장, 가족 및 대인관계,
+              그리고 현대인의 정신건강에 깊은 관심을 두고 공부하고 있습니다.
+            </p>
+            <p>
+              배운 내용을 머릿속에만 두지 않고 웹과 AI 도구를 활용해 직접 정리하고 기록하며,
+              사람에게 실질적인 도움이 되는 따뜻한 시선을 키워나가고 있습니다.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Skills 섹션 (관심 분야, 기술 스택 & 한 줄 메모) -->
+    <section class="section reveal" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">관심 분야 &amp; 활용 기술</h2>
+          <p class="section-subtitle">집중해서 탐구 중인 상담심리 주제와 웹·AI 도구들입니다.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>청년·청소년 심리</h3>
+            <p>진로 불안, 정체성 탐색, 디지털 환경 속 대인관계 스트레스 이해</p>
+          </article>
+          <article class="skill-card">
+            <h3>가족·대인관계</h3>
+            <p>원가족 역동, 건강한 의사소통 방식, 관계 속 정서적 경계 탐구</p>
+          </article>
+          <article class="skill-card">
+            <h3>정신건강 &amp; AI 활용</h3>
+            <p>정서적 돌봄 트렌드, 디지털 멘탈헬스 및 AI 보조 도구 흐름 파악</p>
+          </article>
+          <article class="skill-card">
+            <h3>웹 개발 기초</h3>
+            <p>HTML5 시맨틱 마크업, CSS3 반응형 디자인, JavaScript(ES6+) DOM 제어</p>
+          </article>
+        </div>
+
+        <article class="memo-box">
+          <h3>면접·공부 한 줄 메모장</h3>
+          <p class="memo-guide">뉴스나 책을 읽다 떠오른 생각을 적어두면 내 브라우저에만 안전하게 저장됩니다.</p>
+          <form class="memo-form" id="memo-form">
+            <label for="memo-input" class="sr-only">한 줄 메모 입력</label>
+            <input type="text" id="memo-input" placeholder="예: 면접에서 AI 상담의 윤리적 한계에 대한 내 생각 정리하기">
+            <button type="submit" class="btn btn-primary">저장</button>
+          </form>
+          <ul class="memo-list" id="memo-list"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Projects 섹션 (GitHub API 연동) -->
+    <section class="section section-alt reveal" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">내 작업물</h2>
+          <p class="section-subtitle">깃허브에 기록해 둔 프로젝트들을 자동으로 불러옵니다.</p>
+        </div>
+
+        <div class="filter-group" id="project-filters" role="group" aria-label="작업물 언어 필터"></div>
+        <div class="projects-status" id="projects-status" aria-live="polite"></div>
+        <div class="card-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Contact 섹션 (문의 폼) -->
+    <section class="section reveal" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">연락하기</h2>
+          <p class="section-subtitle">함께 나누고 싶은 의견이나 공부 이야기가 있다면 편하게 남겨주세요.</p>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">이름 (또는 닉네임)</label>
+            <input type="text" id="name" name="name" placeholder="예: 온결" required>
+            <span class="error-message" id="name-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" required>
+            <span class="error-message" id="email-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" placeholder="남기고 싶은 말을 적어주세요." required></textarea>
+            <span class="error-message" id="message-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">메시지 보내기</button>
+          <p class="success-message" id="form-success" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 온기서재. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://github.com/dden80-eng" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 맨 위로 이동 버튼 -->
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="맨 위로 이동">↑</button>
+</body>
+</html>
