@@ -1,8 +1,9 @@
 /* ================================
-   1. 전역 상태(State) 관리
+1. 전역 상태(State) 관리
    (이벤트 -> 상태 변경 -> 화면 렌더링)
 ================================ */
 const GITHUB_USERNAME = 'dden80-eng';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xnpvljjv';
 
 const initialNews = [
   {
@@ -66,7 +67,7 @@ const state = {
 };
 
 /* ================================
-   2. 주요 DOM 요소 선택
+2. 주요 DOM 요소 선택
 ================================ */
 const header = document.querySelector('#header');
 const navMenu = document.querySelector('#nav-menu');
@@ -96,7 +97,7 @@ const messageError = document.querySelector('#message-error');
 const formSuccess = document.querySelector('#form-success');
 
 /* ================================
-   3. 다크 모드 (로컬스토리지 + 시스템 감지)
+3. 다크 모드 (로컬스토리지 + 시스템 감지)
 ================================ */
 const renderTheme = () => {
   document.documentElement.setAttribute('data-theme', state.theme);
@@ -122,7 +123,7 @@ themeToggleBtn.addEventListener('click', () => {
 });
 
 /* ================================
-   4. 햄버거 메뉴 & 부드러운 스크롤
+4. 햄버거 메뉴 & 부드러운 스크롤
 ================================ */
 hamburgerBtn.addEventListener('click', () => {
   const isOpen = navMenu.classList.toggle('active');
@@ -145,7 +146,7 @@ navLinks.forEach((link) => {
 });
 
 /* ================================
-   5. 스크롤 이벤트 (헤더 변경 & 탑 버튼)
+5. 스크롤 이벤트 (헤더 변경 & 탑 버튼)
 ================================ */
 const handleScroll = () => {
   const scrollY = window.scrollY;
@@ -170,7 +171,7 @@ scrollTopBtn.addEventListener('click', () => {
 });
 
 /* ================================
-   6. 스크롤 등장 애니메이션 (Intersection Observer)
+6. 스크롤 등장 애니메이션 (Intersection Observer)
 ================================ */
 const initScrollReveal = () => {
   const revealElements = document.querySelectorAll('.reveal');
@@ -190,7 +191,7 @@ const initScrollReveal = () => {
 };
 
 /* ================================
-   7. AI & 심리학 뉴스 게시판 렌더링
+7. AI & 심리학 뉴스 게시판 렌더링
 ================================ */
 const renderNews = () => {
   const filtered = state.newsCategory === '전체'
@@ -230,7 +231,7 @@ newsFilters.addEventListener('click', (event) => {
 });
 
 /* ================================
-   8. 면접·공부 한 줄 메모장 (로컬스토리지)
+8. 면접·공부 한 줄 메모장 (로컬스토리지)
 ================================ */
 const saveMemos = () => {
   localStorage.setItem('ongi-memos', JSON.stringify(state.memos));
@@ -287,7 +288,7 @@ memoForm.addEventListener('submit', (event) => {
 });
 
 /* ================================
-   9. GitHub API 연동 & 언어 필터 (Projects)
+9. GitHub API 연동 & 언어 필터 (Projects)
 ================================ */
 const renderProjectFilters = () => {
   if (state.projectsStatus !== 'success' || state.repos.length === 0) {
@@ -411,7 +412,7 @@ projectFilters.addEventListener('click', (event) => {
 });
 
 /* ================================
-   10. Contact 폼 유효성 검사
+10. Contact 폼 유효성 검사 & Formspree 실제 전송
 ================================ */
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -434,26 +435,133 @@ nameInput.addEventListener('input', () => validateField(nameInput, nameError, va
 emailInput.addEventListener('input', () => validateField(emailInput, emailError, validateEmail));
 messageInput.addEventListener('input', () => validateField(messageInput, messageError, validateMessage));
 
-contactForm.addEventListener('submit', (event) => {
+contactForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   formSuccess.textContent = '';
+  formSuccess.style.color = '';
 
   const isNameValid = validateField(nameInput, nameError, validateName);
   const isEmailValid = validateField(emailInput, emailError, validateEmail);
   const isMessageValid = validateField(messageInput, messageError, validateMessage);
 
-  if (isNameValid && isEmailValid && isMessageValid) {
-    formSuccess.textContent = '메시지가 정상적으로 확인되었습니다. 방문해 주셔서 감사합니다!';
+  if (!(isNameValid && isEmailValid && isMessageValid)) return;
+
+  if (!FORMSPREE_ENDPOINT.startsWith('https://formspree.io/f/')) {
+    formSuccess.style.color = '#c0392b';
+    formSuccess.textContent = 'Formspree 주소가 아직 설정되지 않았습니다.';
+    return;
+  }
+
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
+  const originalBtnText = submitBtn ? submitBtn.textContent : '';
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = '전송 중...';
+  }
+
+  try {
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        message: messageInput.value.trim()
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error('이메일 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+    }
+
+    formSuccess.textContent = '메시지가 이메일로 정상 전송되었습니다. 방문해 주셔서 감사합니다!';
     contactForm.reset();
     [nameInput, emailInput, messageInput].forEach((el) => el.classList.remove('input-error'));
+  } catch (error) {
+    formSuccess.style.color = '#c0392b';
+    formSuccess.textContent = error.message || '전송 중 오류가 발생했습니다. 네트워크 상태를 확인해 주세요.';
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    }
   }
 });
 
 /* ================================
-   11. 초기 실행
+11. 보너스 과제 2: Hero 타이핑 효과 (반복형)
+================================ */
+const initHeroTypingEffect = () => {
+  const heroTitle =
+    document.querySelector('main h1') ||
+    document.querySelector('#hero h1') ||
+    document.querySelector('.hero h1') ||
+    document.querySelector('h1');
+
+  if (!heroTitle || document.getElementById('typing-text')) return;
+
+  const typingBox = document.createElement('div');
+  typingBox.className = 'hero-typing-box';
+  typingBox.setAttribute('aria-live', 'polite');
+  typingBox.innerHTML =
+    '<span class="hero-typing-wrap">' +
+    '<span id="typing-text"></span>' +
+    '<span class="typing-cursor" aria-hidden="true">|</span>' +
+    '</span>';
+
+  heroTitle.insertAdjacentElement('afterend', typingBox);
+
+  const typingEl = document.getElementById('typing-text');
+  const phrases = [
+    '마음을 기록하는 상담심리학 서재',
+    'AI와 심리 트렌드를 잇는 기록장',
+    '따뜻한 시선으로 배우는 온기서재'
+  ];
+
+  let phraseIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  const typeLoop = () => {
+    const currentPhrase = phrases[phraseIndex];
+
+    if (!isDeleting) {
+      charIndex += 1;
+      typingEl.textContent = currentPhrase.slice(0, charIndex);
+
+      if (charIndex === currentPhrase.length) {
+        isDeleting = true;
+        setTimeout(typeLoop, 1800);
+        return;
+      }
+      setTimeout(typeLoop, 85);
+    } else {
+      charIndex -= 1;
+      typingEl.textContent = currentPhrase.slice(0, charIndex);
+
+      if (charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        setTimeout(typeLoop, 400);
+        return;
+      }
+      setTimeout(typeLoop, 45);
+    }
+  };
+
+  typeLoop();
+};
+
+/* ================================
+12. 초기 실행
 ================================ */
 initTheme();
 initScrollReveal();
 renderNews();
 initMemos();
 fetchGitHubRepos();
+initHeroTypingEffect();

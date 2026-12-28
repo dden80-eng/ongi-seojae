@@ -820,3 +820,49 @@ ul {
     font-size: 1.9rem;
   }
 }
+
+
+/* ================================
+   보너스 과제 2: Hero 타이핑 효과
+   ================================ */
+.hero-typing-box {
+  min-height: 2.8rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.hero-typing-wrap {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.4rem 1.05rem;
+  border-radius: 999px;
+  background-color: var(--accent-soft, rgba(74, 107, 93, 0.12));
+  color: var(--primary, #4a6b5d);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 3px;
+  font-weight: 400;
+  color: var(--primary, #4a6b5d);
+  animation: typingCursorBlink 0.75s step-end infinite;
+}
+
+@keyframes typingCursorBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-typing-wrap {
+    font-size: 1.2rem;
+    padding: 0.45rem 1.25rem;
+  }
+}
